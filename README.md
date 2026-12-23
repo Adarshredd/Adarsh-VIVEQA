@@ -14,3 +14,14 @@ vvp updn_ctr_sim
 ```
 
 The current testbench runs silently: it does not print a pass/fail result or generate a waveform. A useful next verification step is to add checks for rollover in both directions and confirm that reset takes priority over load.
+
+
+### Counter at a glance
+
+```text
+ rst · ld · ud · load[3:0] ──► next-value logic ──► 4-bit register ──► count[3:0]
+                                 ▲                     │
+                                 └──── current count ───┘
+```
+
+On each rising clock edge, `rst` clears the register first. Otherwise `ld` loads `load`; without either, `ud=1` counts up and `ud=0` counts down. The 4-bit result wraps between `0` and `15`.
